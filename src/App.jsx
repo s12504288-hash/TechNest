@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { PRODUCTS_API } from "./services/api";
 import toast, { Toaster } from "react-hot-toast";
 import ShoppingCart from "./containers/ShoppingCart";
+import Checkout from "./containers/Checkout";
 
 const App = () => {
     const [products, setProducts] = useState([]);
@@ -41,6 +42,7 @@ const App = () => {
         <>
             <Toaster position="bottom-center" />
             <ShoppingCart cartItems={cartItems} setCartItems={setCartItems} />
+            <Checkout></Checkout>
         </>
     );
 };

@@ -1,0 +1,1 @@
+export const PRODUCTS_API = "https://6b0f242e9c7de9cee4073b69.mockapi.io/products";

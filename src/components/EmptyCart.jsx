@@ -7,7 +7,7 @@ const EmptyCart = () => {
                  <ShoppingBag size={40} className="text-gray-500"/>
             </div>
            
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 font-bold">Your shopping bag is empty</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900">Your shopping bag is empty</h2>
             <p className="text-gray-500">Explore our collection and find something you love.</p>
             <button className="bg-black text-white py-3 px-8 mt-7 rounded-lg shadow-sm cursor-pointer hover:bg-gray-800 transition-colors">Continue Shopping</button>
 

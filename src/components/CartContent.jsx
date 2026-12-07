@@ -6,10 +6,12 @@ import toast from "react-hot-toast";
 
 const CartContent = (props) => {
 
-    const [discountRate, setDiscountRate] = useState(0);
+
     const [promoCode, setPromoCode] = useState("");
     const cartItems = props.cartItems;
     const setCartItems = props.setCartItems;
+    const discountRate = props.discountRate;
+    const setDiscountRate = props.setDiscountRate;
 
 
 
@@ -45,8 +47,8 @@ const CartContent = (props) => {
     }
 
     return (
-        <div className="flex gap-6 flex-col md:flex-row">
-            <div className="flex-[3]">
+        <div className="flex gap-6 flex-col lg:flex-row">
+            <div className="flex-[3] w-full min-w-0">
                 {cartItems.map((product) => (
                     <CartItem
                         key={product.id}
@@ -69,7 +71,7 @@ const CartContent = (props) => {
 
             </div>
 
-            <OrderSummary cartItems={cartItems} discountRate={discountRate} />
+            <OrderSummary cartItems={cartItems} discountRate={discountRate} showButton={true} />
 
         </div>
     )

@@ -1,19 +1,24 @@
 import { ArrowRight } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 const subTotal = (cartItems) => {
     return cartItems.reduce((total, item) => total + (item.quantity * item.price), 0);
 }
 
-const shipping = (cartItems) => {
+
+const shipping = (cartItems, deliveryMethod) => {
     if (cartItems.length === 0)
         return 0;
-    return (subTotal(cartItems) > 1000 ? 0 : 15)
+    else if (deliveryMethod === "express")
+        return (subTotal(cartItems) > 1000 ? 15 : 30);
+    else
+        return (subTotal(cartItems) > 1000 ? 0 : 15)
 }
 
 const OrderSummary = (props) => {
-  
+
     const discount = props.discountRate * subTotal(props.cartItems);
-    const total = subTotal(props.cartItems) + shipping(props.cartItems) - discount;
+    const total = subTotal(props.cartItems) + shipping(props.cartItems, props.deliveryMethod) - discount;
+    const navigate = useNavigate();
 
     return (
         <div className="w-full lg:flex-[2] gap-4 flex flex-col self-start">
@@ -42,7 +47,7 @@ const OrderSummary = (props) => {
                     </div>
                     <div className="flex justify-between">
                         <p>Shipping</p>
-                        <span>${shipping(props.cartItems).toFixed(2)}</span>
+                        <span>${shipping(props.cartItems, props.deliveryMethod).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                         <p>Discount</p>
@@ -57,7 +62,7 @@ const OrderSummary = (props) => {
                     <div className="text-sm lg:text-lg">
                         <p className="font-bold  text-gray-900 inline">Total</p>
                         <p className="inline ml-2 text-gray-500">USD</p>
-                        
+
                     </div>
 
                     <div className="text-sm lg:text-lg font-bold mr-5">
@@ -65,10 +70,12 @@ const OrderSummary = (props) => {
                     </div>
                 </div>
             </section>
-            <button className="w-full bg-black text-white py-3 px-4 text-sm lg:text-lg rounded shadow-sm cursor-pointer hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
+
+            {props.showButton && (<button onClick={()=> {navigate("/checkout")}} className="w-full bg-black text-white py-3 px-4 text-sm lg:text-lg rounded shadow-sm cursor-pointer hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
                 Proceed to Checkout
                 <ArrowRight size={16} />
             </button>
+            )}
         </div>
 
     )

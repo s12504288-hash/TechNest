@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import { PRODUCTS_API } from "./services/api";
 import toast, { Toaster } from "react-hot-toast";
 import ShoppingCart from "./containers/ShoppingCart";
+import { Routes, Route } from "react-router-dom";
 import Checkout from "./containers/Checkout";
 
 const App = () => {
     const [products, setProducts] = useState([]);
     const [cartItems, setCartItems] = useState([]);
+    const [discountRate, setDiscountRate] = useState(0);
     const fetchData = async () => {
         const response = await fetch(PRODUCTS_API);
         const data = await response.json();
@@ -41,8 +43,11 @@ const App = () => {
     return (
         <>
             <Toaster position="bottom-center" />
-            <ShoppingCart cartItems={cartItems} setCartItems={setCartItems} />
-            <Checkout></Checkout>
+            <Routes>
+                <Route path="/shopping-cart" element={<ShoppingCart cartItems={cartItems} setCartItems={setCartItems} discountRate={discountRate} setDiscountRate={setDiscountRate} />} />
+
+                <Route path="/checkout" element={<Checkout cartItems={cartItems} discountRate={discountRate} setCartItems={setCartItems} setDiscountRate={setDiscountRate}></Checkout>} />
+            </Routes>
         </>
     );
 };

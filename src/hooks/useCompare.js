@@ -1,0 +1,36 @@
+import { useState } from "react";
+import toast from "react-hot-toast";
+
+const useCompare = () => {
+    const [compareItems, setCompareItems] = useState([]);
+
+
+    const addToCompare = (product) => {
+        const selectedItem = compareItems.find(item => item.id === product.id);
+        if (selectedItem)
+            return toast("This product is already in your comparison list.");
+        else {
+            if (compareItems.length >= 3)
+                return toast("You can compare up to 3 products only.");
+            else if (compareItems.length > 0 && product.category !== compareItems[0].category)
+                return toast("You can only compare products from the same category.");
+            else {
+                setCompareItems(prev => [...prev, product]);
+                return toast.success("Product added to comparison.");
+            }
+        }
+    };
+
+    const removeFromCompare = (id) => {
+        setCompareItems(prevItems => prevItems.filter(item => item.id !== id));
+        toast("Product removed from comparison.");
+    }
+
+    return {
+        compareItems,
+        addToCompare,
+        removeFromCompare
+    }
+
+}
+export default useCompare;

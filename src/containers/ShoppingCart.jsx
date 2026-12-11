@@ -1,5 +1,5 @@
-import EmptyCart from "../components/EmptyCart";
-import CartContent from "../components/CartContent";
+import EmptyCart from "../components/cart/EmptyCart";
+import CartContent from "../components/cart/CartContent";
 
 const ShoppingCart = (props) => {
 

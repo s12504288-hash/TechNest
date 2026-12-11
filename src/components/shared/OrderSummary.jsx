@@ -14,12 +14,15 @@ const shipping = (cartItems, deliveryMethod) => {
         return (subTotal(cartItems) > 1000 ? 0 : 15)
 }
 
+export const calculateTotal = (cartItems, deliveryMethod, discountRate) => {
+    return subTotal(cartItems) + shipping(cartItems, deliveryMethod) - (discountRate * subTotal(cartItems));
+}
+
 const OrderSummary = (props) => {
 
     const discount = props.discountRate * subTotal(props.cartItems);
-    const total = subTotal(props.cartItems) + shipping(props.cartItems, props.deliveryMethod) - discount;
     const navigate = useNavigate();
-
+    const total = calculateTotal(props.cartItems, props.deliveryMethod, props.discountRate);
     return (
         <div className="w-full lg:flex-[2] gap-4 flex flex-col self-start">
             <section className="bg-gray-50 p-4 rounded-xl shadow-sm border-gray-300 border">
@@ -71,7 +74,7 @@ const OrderSummary = (props) => {
                 </div>
             </section>
 
-            {props.showButton && (<button onClick={()=> {navigate("/checkout")}} className="w-full bg-black text-white py-3 px-4 text-sm lg:text-lg rounded shadow-sm cursor-pointer hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
+            {props.showButton && (<button onClick={() => { navigate("/checkout") }} className="w-full bg-black text-white py-3 px-4 text-sm lg:text-lg rounded shadow-sm cursor-pointer hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
                 Proceed to Checkout
                 <ArrowRight size={16} />
             </button>

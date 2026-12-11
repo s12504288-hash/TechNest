@@ -1,4 +1,4 @@
-import CompareProductCard from "../components/CompareProductCard";
+import CompareProductCard from "./CompareProductCard";
 const CompareTable = (props) => {
 
     const specifications = props.compareItems[0]?.specifications || {};

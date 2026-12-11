@@ -24,8 +24,10 @@ const useCart = () => {
                 return [...prevItems, { ...product, quantity: 1 }];
             else
                 return prevItems;
-        })
+        });
+        toast.success(`${product.name} added to your bag!`);
     };
+
 
     return {
         cartItems,

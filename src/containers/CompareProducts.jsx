@@ -1,8 +1,7 @@
-import EmptyCompare from "../components/EmptyCompare";
-import CompareTable from "../components/CompareTable";
+import EmptyCompare from "../components/compare/EmptyCompare";
+import CompareTable from "../components/compare/CompareTable";
 import { useState } from "react";
-import ProductSelector from "../components/ProductSelector";
-
+import ProductSelector from "../components/compare/ProductSelector";
 
 const CompareProducts = (props) => {
     const [showSelector, setShowSelector] = useState(false);

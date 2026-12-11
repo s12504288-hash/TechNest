@@ -1,7 +1,36 @@
-const MyAccount = () => {
+import { useState } from "react";
+import AccountSidebar from "../components/account/AccountSidebar";
+import AccountOverview from "../components/account/AccountOverview";
+import PersonalDetails from "../components/account/PersonalDetails";
+import MyOrders from "../components/account/MyOrders";
+import SavedAddresses from "../components/account/SavedAddresses";
+
+const MyAccount = (props) => {
+    const [user, setUser] = useState({
+        name: "Alex Morgan",
+        email: "alex@example.com"
+    });
+
+    const [activeSection, setActiveSection] = useState("Overview");
     return (
-        <div>My Account</div>
+        <main className="bg-white p-4 md:p-6 lg:p-10">
+            <header>
+                <p className="text-gray-500 text-xs tracking-widest uppercase mb-2 mt-3">The TechNest Collection</p>
+                <h1 className="text-gray-900 font-bold text-2xl md:text-3xl lg:text-4xl mb-2">Welcome, {user.name}</h1>
+                <p className="text-gray-500 text-xs mb-8">Your TechNest. Everything you need, all in one place.</p>
+            </header>
+
+            <div className="flex flex-col md:flex-row gap-6 w-full items-start">
+                <AccountSidebar activeSection={activeSection} setActiveSection={setActiveSection} />
+                <div className="flex-[2] w-full">
+                    {activeSection === "Overview" && <AccountOverview user={user} />}
+                    {activeSection === "Personal Details" && <PersonalDetails user={user} setUser={setUser} />}
+                    {activeSection === "My Orders" && <MyOrders orders={props.orders} />}
+                     {activeSection === "Saved Addresses" && <SavedAddresses addresses={props.addresses} addAddress={props.addAddress} deleteAddress={props.deleteAddress} modifyAddress={props.modifyAddress}/>}
+                </div>
+            </div>
+        </main>
     );
-};
+}
 
 export default MyAccount;

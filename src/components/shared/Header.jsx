@@ -104,7 +104,14 @@ const Header = (props) => {
                             <p className="text-sm text-gray-500 text-center py-5">
                                 Start typing to search for products.
                             </p>) :
-                            filteredProducts.length === 0 ? <EmptySearch /> : <SearchResults products={filteredProducts} showAddButton={false} />
+                            filteredProducts.length === 0 ? <EmptySearch /> : <SearchResults
+                                                                                 products={filteredProducts}
+                                                                                 showAddButton={false}
+                                                                                 onSelectProduct={() => {
+                                                                                 setIsSearchOpen(false);
+                                                                                 setSearch("");
+                                                                                 }}
+                                                                              />
                     }
                 </div>
             )}

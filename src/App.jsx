@@ -1,48 +1,79 @@
-import { useState, useEffect } from "react";
-import { PRODUCTS_API } from "./services/api";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
+import { Routes, Route } from "react-router-dom";
+
 import ShoppingCart from "./containers/ShoppingCart";
+import MyAccount from "./containers/MyAccount";
+import Checkout from "./containers/Checkout";
+import CompareProducts from "./containers/CompareProducts";
+
+import useProducts from "./hooks/useProducts";
+import useCart from "./hooks/useCart";
+import useCompare from "./hooks/useCompare";
+import useOrders from "./hooks/useOrders";
+import useAddresses from "./hooks/useAddresses";
 
 const App = () => {
-    const [products, setProducts] = useState([]);
-    const [cartItems, setCartItems] = useState([]);
-    const fetchData = async () => {
-        const response = await fetch(PRODUCTS_API);
-        const data = await response.json();
-        setProducts(data);
-    }
 
-    useEffect(() => { fetchData() }, []);
+    const products = useProducts();
+    const {
+        cartItems,
+        setCartItems,
+        discountRate,
+        setDiscountRate,
+        addToCart
+    } = useCart();
 
-    const addToCart = (product) => {
-        const selectedItem = cartItems.find(item => item.id === product.id);
-        if (product.stock <= 0) {
-            toast(`This product is out of stock.`);
-            return;
-        }
-        else if (selectedItem && selectedItem.quantity >= selectedItem.stock) {
-            toast(`Only ${selectedItem.stock} items available in stock.`);
-            return;
-        }
-        setCartItems(prevItems => {
-            const existingItem = prevItems.find(item => item.id === product.id);
+    const {
+        compareItems,
+        addToCompare,
+        removeFromCompare
+    } = useCompare();
 
-            if (existingItem)
-                return prevItems.map(item => item.id === product.id && existingItem.quantity < existingItem.stock ? { ...item, quantity: item.quantity + 1 } : item);
-            else if (product.stock > 0)
-                return [...prevItems, { ...product, quantity: 1 }];
-            else
-                return prevItems;
-        })
-    };
+    const { orders, addOrder } = useOrders();
 
+    const {
+        addresses,
+        addAddress,
+        deleteAddress,
+        modifyAddress
+    } = useAddresses();
 
     return (
         <>
             <Toaster position="bottom-center" />
-            <h1 className="text-3xl font-bold text-center mt-10">
-            Welcome to TechNest
-        </h1>
+            <Routes>
+                <Route path="/shopping-cart" element={
+                    <ShoppingCart
+                        cartItems={cartItems}
+                        setCartItems={setCartItems}
+                        discountRate={discountRate}
+                        setDiscountRate={setDiscountRate} />} />
+
+                <Route path="/checkout" element={
+                    <Checkout
+                        cartItems={cartItems}
+                        discountRate={discountRate}
+                        setCartItems={setCartItems}
+                        setDiscountRate={setDiscountRate}
+                        addOrder={addOrder}
+                        addresses={addresses} />} />
+
+                <Route path="/compare-products" element={
+                    <CompareProducts
+                        products={products}
+                        compareItems={compareItems}
+                        addToCompare={addToCompare}
+                        removeFromCompare={removeFromCompare}
+                        addToCart={addToCart} />} />
+
+                <Route path="/my-account" element={
+                    <MyAccount
+                        orders={orders}
+                        addresses={addresses}
+                        addAddress={addAddress}
+                        deleteAddress={deleteAddress}
+                        modifyAddress={modifyAddress} />} />
+            </Routes>
         </>
     );
 };

@@ -10,6 +10,9 @@ import Smartphones from "./containers/Smartphones";
 import Wishlist from "./containers/Wishlist";
 import ProductDetails from "./containers/ProductDetails";
 
+import Header from "./components/shared/Header";
+import Footer from "./components/shared/Footer";
+
 import useProducts from "./hooks/useProducts";
 import useCart from "./hooks/useCart";
 import useCompare from "./hooks/useCompare";
@@ -47,98 +50,110 @@ const App = () => {
     const {
         wishlistItems,
         toggleWishlist,
-        removeFromWishlist,
         clearWishlist
     } = useWishlist();
 
     return (
-        <>
+        <div className="flex flex-col min-h-screen">
+
             <Toaster position="bottom-center" />
 
-            <Routes>
+            <Header
+                cartItems={cartItems}
+                products={products}
+            />
 
-                <Route path="/product/:id" element={
-                    <ProductDetails
-                          products={products}
-                          wishlistItems={wishlistItems}
-                          onAddToCart={addToCart}
-                          onToggleWishlist={toggleWishlist}
-                          onAddToCompare={addToCompare}
-                    />
-                } />
+            <div className="flex-1">
 
-                <Route path="/wishlist" element={
-                    <Wishlist
-                          wishlistItems={wishlistItems}
-                          onAddToCart={addToCart}
-                          onToggleWishlist={toggleWishlist}
-                          onAddToCompare={addToCompare}
-                          onClearWishlist={clearWishlist}
-                    />
-                } />
+                <Routes>
 
-                <Route path="/smartphones" element={
-                    <Smartphones
-                         products={products}
-                          wishlistItems={wishlistItems}
-                          onAddToCart={addToCart}
-                          onToggleWishlist={toggleWishlist}
-                          onAddToCompare={addToCompare}
-                    />
-                } />
+                    <Route path="/all-products" element={
+                        <AllProducts
+                            products={products}
+                            wishlistItems={wishlistItems}
+                            onAddToCart={addToCart}
+                            onToggleWishlist={toggleWishlist}
+                            onAddToCompare={addToCompare}
+                        />
+                    } />
 
-                <Route path="/all-products" element={
-                    <AllProducts
-                        products={products}
-                        wishlistItems={wishlistItems}
-                        onAddToCart={addToCart}
-                        onToggleWishlist={toggleWishlist}
-                        onAddToCompare={addToCompare}
-                    />
-                } />
+                    <Route path="/smartphones" element={
+                        <Smartphones
+                            products={products}
+                            wishlistItems={wishlistItems}
+                            onAddToCart={addToCart}
+                            onToggleWishlist={toggleWishlist}
+                            onAddToCompare={addToCompare}
+                        />
+                    } />
 
-                <Route path="/shopping-cart" element={
-                    <ShoppingCart
-                        cartItems={cartItems}
-                        setCartItems={setCartItems}
-                        discountRate={discountRate}
-                        setDiscountRate={setDiscountRate}
-                    />
-                } />
+                    <Route path="/wishlist" element={
+                        <Wishlist
+                            wishlistItems={wishlistItems}
+                            onAddToCart={addToCart}
+                            onToggleWishlist={toggleWishlist}
+                            onAddToCompare={addToCompare}
+                            onClearWishlist={clearWishlist}
+                        />
+                    } />
 
-                <Route path="/checkout" element={
-                    <Checkout
-                        cartItems={cartItems}
-                        discountRate={discountRate}
-                        setCartItems={setCartItems}
-                        setDiscountRate={setDiscountRate}
-                        addOrder={addOrder}
-                        addresses={addresses}
-                    />
-                } />
+                    <Route path="/product/:id" element={
+                        <ProductDetails
+                            products={products}
+                            wishlistItems={wishlistItems}
+                            onAddToCart={addToCart}
+                            onToggleWishlist={toggleWishlist}
+                            onAddToCompare={addToCompare}
+                        />
+                    } />
 
-                <Route path="/compare-products" element={
-                    <CompareProducts
-                        products={products}
-                        compareItems={compareItems}
-                        addToCompare={addToCompare}
-                        removeFromCompare={removeFromCompare}
-                        addToCart={addToCart}
-                    />
-                } />
+                    <Route path="/shopping-cart" element={
+                        <ShoppingCart
+                            cartItems={cartItems}
+                            setCartItems={setCartItems}
+                            discountRate={discountRate}
+                            setDiscountRate={setDiscountRate}
+                        />
+                    } />
 
-                <Route path="/my-account" element={
-                    <MyAccount
-                        orders={orders}
-                        addresses={addresses}
-                        addAddress={addAddress}
-                        deleteAddress={deleteAddress}
-                        modifyAddress={modifyAddress}
-                    />
-                } />
+                    <Route path="/checkout" element={
+                        <Checkout
+                            cartItems={cartItems}
+                            discountRate={discountRate}
+                            setCartItems={setCartItems}
+                            setDiscountRate={setDiscountRate}
+                            addOrder={addOrder}
+                            addresses={addresses}
+                        />
+                    } />
 
-            </Routes>
-        </>
+                    <Route path="/compare-products" element={
+                        <CompareProducts
+                            products={products}
+                            compareItems={compareItems}
+                            addToCompare={addToCompare}
+                            removeFromCompare={removeFromCompare}
+                            addToCart={addToCart}
+                        />
+                    } />
+
+                    <Route path="/my-account" element={
+                        <MyAccount
+                            orders={orders}
+                            addresses={addresses}
+                            addAddress={addAddress}
+                            deleteAddress={deleteAddress}
+                            modifyAddress={modifyAddress}
+                        />
+                    } />
+
+                </Routes>
+
+            </div>
+
+            <Footer />
+
+        </div>
     );
 };
 

@@ -1,4 +1,4 @@
-﻿const navLinks = [
+const navLinks = [
   ["/", "Home"],
   ["/order-confirmation.html", "Orders"],
   ["/categories.html", "Categories"],
@@ -6,9 +6,9 @@
 ];
 
 const categories = [
-  ["ðŸ“±", "Smartphones", "Latest mobile phones"],
-  ["ðŸ’»", "Laptops", "Powerful computers"],
-  ["ðŸ“²", "Tablets", "Technology on the go"],
+  ["📱", "Smartphones", "Latest mobile phones"],
+  ["💻", "Laptops", "Powerful computers"],
+  ["📲", "Tablets", "Technology on the go"],
 ];
 
 const features = [
@@ -43,7 +43,7 @@ export default function Home() {
           <p className="description">
             Explore the latest smartphones, laptops and electronics. Find the perfect technology for your everyday life.
           </p>
-          <a href="/products.html" className="shop-btn">Shop Now â†’</a>
+          <a href="/products.html" className="shop-btn">Shop Now →</a>
         </div>
         <div className="hero-image">
           <img
@@ -73,7 +73,7 @@ export default function Home() {
           <h2>Big Deals, Better Prices!</h2>
           <h3>Get up to 30% OFF</h3>
           <p>Discover amazing deals on selected electronics.</p>
-          <a href="/offers.html">Explore Offers â†’</a>
+          <a href="/offers.html">Explore Offers →</a>
         </div>
         <div className="offer-icon"> </div>
       </section>
@@ -106,12 +106,8 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      <footer className="footer">
-        <h2>Tech<span>Nest.</span></h2>
-        <p>Your Technology, Our Passion.</p>
-        <p>Â© 2026 Tech Nest. All Rights Reserved.</p>
-      </footer>
     </div>
   );
 }
+
+

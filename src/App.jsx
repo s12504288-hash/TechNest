@@ -7,7 +7,7 @@ import Categories from "./containers/Categories";
 import Orders from "./containers/Orders";
 
 import NotFound from "./components/NotFound";
-import Navbar from "./components/Navbar";
+
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -58,7 +58,7 @@ function App() {
 
   return (
     <>
-      <Navbar />
+      
 
       {loading && <p>Loading products...</p>}
 
@@ -110,4 +110,5 @@ function App() {
 }
 
 export default App;
+
 

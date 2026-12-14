@@ -1,15 +1,6 @@
-﻿import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 function Navbar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  function handleLogout() {
-    logout();
-    navigate("/login");
-  }
-
   return (
     <nav className="flex justify-between items-center px-8 py-4 bg-gray-900 text-white">
       <h2 className="text-2xl font-bold">
@@ -21,18 +12,6 @@ function Navbar() {
         <Link to="/about">About</Link>
         <Link to="/categories">Categories</Link>
         <Link to="/orders">Orders</Link>
-
-        {user ? (
-          <>
-            <span>{user.name}</span>
-            <button onClick={handleLogout}>Logout</button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
       </div>
     </nav>
   );

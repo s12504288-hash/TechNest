@@ -38,7 +38,6 @@ const ProductFilters = ({
     return (
         <section className="bg-white border border-gray-200 rounded-2xl p-4 md:p-6 mb-8">
 
-            {/* Filters heading */}
             <div className="flex items-center justify-between mb-5">
 
                 <h2 className="flex items-center gap-2 font-semibold text-gray-900">
@@ -56,7 +55,6 @@ const ProductFilters = ({
 
             </div>
 
-            {/* Search */}
             <div className="relative mb-5">
 
                 <Search
@@ -77,7 +75,6 @@ const ProductFilters = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
-                {/* Category filter */}
                 {showCategory && (
                     <div>
                         <label htmlFor="category" className="block text-sm font-medium mb-2">
@@ -99,7 +96,6 @@ const ProductFilters = ({
                     </div>
                 )}
 
-                {/* Minimum price */}
                 <div>
                     <label htmlFor="minPrice" className="block text-sm font-medium mb-2">
                         Min. price ($)
@@ -117,7 +113,6 @@ const ProductFilters = ({
                     />
                 </div>
 
-                {/* Maximum price */}
                 <div>
                     <label htmlFor="maxPrice" className="block text-sm font-medium mb-2">
                         Max. price ($)
@@ -135,7 +130,6 @@ const ProductFilters = ({
                     />
                 </div>
 
-                {/* Sort products */}
                 <div>
                     <label htmlFor="sortBy" className="block text-sm font-medium mb-2">
                         Sort by

@@ -86,6 +86,23 @@ const useAuth = () => {
         setUser(getUserData(userCredential.user));
     };
 
+    const updateName = async (name: string) => {
+
+        const currentUser = auth.currentUser;
+
+        if (!currentUser) {
+            throw new Error("You must be signed in.");
+        }
+
+        await updateProfile(currentUser, {
+            displayName: name.trim()
+        });
+
+        if (auth.currentUser?.uid === currentUser.uid) {
+            setUser(getUserData(currentUser));
+        }
+    };
+
     const logout = async () => {
 
         await signOut(auth);
@@ -97,7 +114,8 @@ const useAuth = () => {
         authLoading,
         login,
         signUp,
-        logout
+        logout,
+        updateName
     };
 };
 

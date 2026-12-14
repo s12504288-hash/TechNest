@@ -1,12 +1,61 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import type { Product } from "../types/Product";
 
-const useWishlist = () => {
+type Wishlists = Record<string, Product[]>;
 
-    const [wishlistItems, setWishlistItems] = useState<Product[]>([]);
+const storageKey = "technest:wishlists";
 
-    // Add or remove a product from the wishlist
+const loadWishlists = (): Wishlists => {
+
+    try {
+        const saved = localStorage.getItem(storageKey);
+
+        if (saved) {
+            const data = JSON.parse(saved);
+
+            if (data && typeof data === "object" && !Array.isArray(data)) {
+                return data;
+            }
+        }
+
+        return {};
+
+    } catch {
+        return {};
+    }
+};
+
+const useWishlist = (userId: string | null = null) => {
+
+    const [wishlists, setWishlists] =
+        useState<Wishlists>(loadWishlists);
+
+    const userKey = userId ? `user:${userId}` : "guest";
+
+    const wishlistItems = wishlists[userKey] || [];
+
+    useEffect(() => {
+
+        try {
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(wishlists)
+            );
+        } catch {
+            toast.error("Unable to save wishlist on this device.");
+        }
+
+    }, [wishlists]);
+
+    const updateWishlist = (items: Product[]) => {
+
+        setWishlists(previous => ({
+            ...previous,
+            [userKey]: items
+        }));
+    };
+
     const toggleWishlist = (product: Product) => {
 
         const existingItem = wishlistItems.find(
@@ -15,37 +64,32 @@ const useWishlist = () => {
 
         if (existingItem) {
 
-            setWishlistItems(previousItems =>
-                previousItems.filter(item => item.id !== product.id)
+            updateWishlist(
+                wishlistItems.filter(item => item.id !== product.id)
             );
 
             toast.success("Removed from wishlist");
 
         } else {
 
-            setWishlistItems(previousItems =>
-                [...previousItems, product]
-            );
+            updateWishlist([...wishlistItems, product]);
 
             toast.success("Added to wishlist");
-
         }
     };
 
-    // Remove a specific product
     const removeFromWishlist = (id: string) => {
 
-        setWishlistItems(previousItems =>
-            previousItems.filter(item => item.id !== id)
+        updateWishlist(
+            wishlistItems.filter(item => item.id !== id)
         );
 
         toast.success("Removed from wishlist");
     };
 
-    // Remove all products
     const clearWishlist = () => {
 
-        setWishlistItems([]);
+        updateWishlist([]);
 
         toast.success("Wishlist cleared");
     };

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { ShoppingBag } from "lucide-react";
+import { Navigate, useLocation } from "react-router-dom";
 
 interface AuthProps {
     onLogin: (
@@ -14,9 +15,17 @@ interface AuthProps {
         email: string,
         password: string
     ) => Promise<void>;
+
+    isAuthenticated: boolean;
 }
 
-const Auth = ({ onLogin, onSignUp }: AuthProps) => {
+const Auth = ({
+    onLogin,
+    onSignUp,
+    isAuthenticated
+}: AuthProps) => {
+
+    const location = useLocation();
 
     const [isLogin, setIsLogin] = useState(true);
     const [name, setName] = useState("");
@@ -71,6 +80,18 @@ const Auth = ({ onLogin, onSignUp }: AuthProps) => {
         }
     };
 
+    if (isAuthenticated && !loading && !error) {
+
+        const from = location.state?.from;
+
+        const destination =
+            from === "/checkout" || from === "/my-account"
+                ? from
+                : "/all-products";
+
+        return <Navigate to={destination} replace />;
+    }
+
     return (
         <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
 
@@ -104,9 +125,8 @@ const Auth = ({ onLogin, onSignUp }: AuthProps) => {
                         type="button"
                         disabled={loading}
                         onClick={() => switchMode(true)}
-                        className={`flex-1 py-2 rounded-lg text-sm cursor-pointer ${
-                            isLogin ? "bg-white font-semibold shadow-sm" : "text-gray-500"
-                        }`}
+                        className={`flex-1 py-2 rounded-lg text-sm cursor-pointer ${isLogin ? "bg-white font-semibold shadow-sm" : "text-gray-500"
+                            }`}
                     >
                         Login
                     </button>
@@ -115,9 +135,8 @@ const Auth = ({ onLogin, onSignUp }: AuthProps) => {
                         type="button"
                         disabled={loading}
                         onClick={() => switchMode(false)}
-                        className={`flex-1 py-2 rounded-lg text-sm cursor-pointer ${
-                            !isLogin ? "bg-white font-semibold shadow-sm" : "text-gray-500"
-                        }`}
+                        className={`flex-1 py-2 rounded-lg text-sm cursor-pointer ${!isLogin ? "bg-white font-semibold shadow-sm" : "text-gray-500"
+                            }`}
                     >
                         Sign Up
                     </button>

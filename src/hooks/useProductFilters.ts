@@ -9,13 +9,11 @@ const useProductFilters = (products: Product[]) => {
     const [maxPrice, setMaxPrice] = useState("");
     const [sortBy, setSortBy] = useState("default");
 
-    // Get available categories
     const categories = [
         "All",
         ...new Set(products.map(product => product.category))
     ];
 
-    // Search and filter products
     const filteredProducts = products.filter(product => {
 
         const search = searchTerm.trim().toLowerCase();
@@ -40,7 +38,6 @@ const useProductFilters = (products: Product[]) => {
             matchesMaxPrice;
     });
 
-    // Sort products
     if (sortBy === "price-low") {
         filteredProducts.sort((a, b) => a.price - b.price);
     }
@@ -56,7 +53,6 @@ const useProductFilters = (products: Product[]) => {
         );
     }
 
-    // Reset all filters
     const resetFilters = () => {
         setSearchTerm("");
         setCategory("All");

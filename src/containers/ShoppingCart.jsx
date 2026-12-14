@@ -1,4 +1,4 @@
-import EmptyCart from "../components/EmptyCart";
+﻿import EmptyCart from "../components/EmptyCart";
 import CartContent from "../components/CartContent";
 
 const ShoppingCart = (props) => {

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+﻿import { ArrowRight } from "lucide-react";
 
 const subTotal = (cartItems) => {
     return cartItems.reduce((total, item) => total + (item.quantity * item.price), 0);

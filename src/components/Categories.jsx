@@ -1,4 +1,4 @@
-const navLinks = [
+﻿const navLinks = [
   ["/", "Home"],
   ["/order-confirmation.html", "Orders"],
   ["/categories.html", "Categories"],
@@ -71,7 +71,7 @@ export default function Categories() {
       <footer className="footer">
         <h2>Tech<span>Nest.</span></h2>
         <p>Your Technology, Our Passion.</p>
-        <p>© 2026 Tech Nest. All Rights Reserved.</p>
+        <p>Â© 2026 Tech Nest. All Rights Reserved.</p>
       </footer>
     </div>
   );

@@ -1,4 +1,4 @@
-function OrderConfirmation() {
+﻿function OrderConfirmation() {
   return (
     <div className="confirmation-page">
       <nav className="navbar">
@@ -7,7 +7,7 @@ function OrderConfirmation() {
       </nav>
 
       <section className="confirmation-content">
-        <div className="success-icon">✓</div>
+        <div className="success-icon">âœ“</div>
 
         <h1>Order Confirmed!</h1>
 
@@ -32,7 +32,7 @@ function OrderConfirmation() {
       <footer className="footer">
         <h2>Tech<span>Nest.</span></h2>
         <p>Your Technology, Our Passion.</p>
-        <p>© 2026 Tech Nest. All Rights Reserved.</p>
+        <p>Â© 2026 Tech Nest. All Rights Reserved.</p>
       </footer>
     </div>
   );

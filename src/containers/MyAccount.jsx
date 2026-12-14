@@ -1,4 +1,4 @@
-const MyAccount = () => {
+﻿const MyAccount = () => {
     return (
         <div>My Account</div>
     );

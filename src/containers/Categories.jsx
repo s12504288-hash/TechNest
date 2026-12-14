@@ -1,4 +1,4 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 import { useNavigate } from "react-router-dom";
 
 function Categories({ products, addToCart }) {

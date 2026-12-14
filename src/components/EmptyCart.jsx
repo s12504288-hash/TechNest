@@ -1,4 +1,4 @@
-import { ShoppingBag } from "lucide-react";
+﻿import { ShoppingBag } from "lucide-react";
 
 const EmptyCart = () => {
     return (
@@ -16,3 +16,4 @@ const EmptyCart = () => {
 };
 
 export default EmptyCart;
+

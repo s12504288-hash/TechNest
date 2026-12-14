@@ -1,4 +1,4 @@
-function AboutContact() {
+﻿function AboutContact() {
   return (
     <div className="about-page">
 
@@ -12,7 +12,7 @@ function AboutContact() {
           <a href="/about-contact.html">About Us</a>
         </div>
 
-        <a href="/cart.html" className="cart">🛒 Cart</a>
+        <a href="/cart.html" className="cart">ðŸ›’ Cart</a>
       </nav>
 
       <section className="about-hero">
@@ -52,9 +52,9 @@ function AboutContact() {
 
           <div className="contact-info">
             <h3>Get In Touch</h3>
-            <p>📧 Email: support@technest.com</p>
-            <p>📞 Phone: +970 599 000 000</p>
-            <p>📍 Location: Palestine</p>
+            <p>ðŸ“§ Email: support@technest.com</p>
+            <p>ðŸ“ž Phone: +970 599 000 000</p>
+            <p>ðŸ“ Location: Palestine</p>
           </div>
 
           <form className="contact-form"
@@ -77,7 +77,7 @@ function AboutContact() {
       <footer className="footer">
         <h2>Tech<span>Nest.</span></h2>
         <p>Your Technology, Our Passion.</p>
-        <p>© 2026 Tech Nest. All Rights Reserved.</p>
+        <p>Â© 2026 Tech Nest. All Rights Reserved.</p>
       </footer>
 
     </div>

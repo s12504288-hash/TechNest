@@ -1,4 +1,4 @@
-const CompareProducts = () => {
+﻿const CompareProducts = () => {
     return (
         <div>Compare Products</div>
     );

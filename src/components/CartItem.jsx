@@ -1,4 +1,4 @@
-import { Trash2 } from "lucide-react";
+﻿import { Trash2 } from "lucide-react";
 const CartItem = (props) => {
 
     return (
@@ -9,7 +9,7 @@ const CartItem = (props) => {
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 flex-1 px-2 lg:px-5">
                 <div className="space-y-1 lg:space-y-2">
                 <div className="font-semibold text-sm lg:text-lg text-gray-900">{props.name}</div>
-                <div className="text-gray-500 text-xs lg:text-sm"> {props.specifications?.processor} · {props.specifications?.storage} </div>
+                <div className="text-gray-500 text-xs lg:text-sm"> {props.specifications?.processor} Â· {props.specifications?.storage} </div>
                 <div className="font-bold text-gray-900 text-sm lg:text-lg">${props.price.toFixed(2)}</div>
                 </div>
                  <div className="inline-flex self-start lg:self-center items-center bg-white rounded-lg border border-gray-300 ">

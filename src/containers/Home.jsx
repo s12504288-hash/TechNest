@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 import "./Home.css";
 
 function Home({ products, addToCart }) {
@@ -85,9 +85,9 @@ function Home({ products, addToCart }) {
           and an excellent shopping experience.
         </p>
         <div className="features">
-          <div>🚚 Free Shipping</div>
-          <div>✓ Quality Products</div>
-          <div>♡ Customer Support</div>
+          <div>ðŸšš Free Shipping</div>
+          <div>âœ“ Quality Products</div>
+          <div>â™¡ Customer Support</div>
         </div>
       </section>
     </div>

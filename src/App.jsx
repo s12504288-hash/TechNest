@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import About from "./containers/About";
@@ -8,7 +8,6 @@ import Orders from "./containers/Orders";
 
 import NotFound from "./components/NotFound";
 import Navbar from "./components/Navbar";
-import ProtectedRoute from "./components/ProtectedRoute";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -73,42 +72,34 @@ function App() {
         <Route
           path="/"
           element={
-            <ProtectedRoute>
-              <Home
+            <Home
                 products={products}
                 addToCart={addToCart}
               />
-            </ProtectedRoute>
           }
         />
 
         <Route
           path="/about"
           element={
-            <ProtectedRoute>
-              <About />
-            </ProtectedRoute>
+            <About />
           }
         />
 
         <Route
           path="/categories"
           element={
-            <ProtectedRoute>
-              <Categories
+            <Categories
                 products={products}
                 addToCart={addToCart}
               />
-            </ProtectedRoute>
           }
         />
 
         <Route
           path="/orders"
           element={
-            <ProtectedRoute>
-              <Orders />
-            </ProtectedRoute>
+            <Orders />
           }
         />
 
@@ -119,3 +110,4 @@ function App() {
 }
 
 export default App;
+

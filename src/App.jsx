@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
+import Navbar from "./components/Navbar";
+
 import About from "./containers/About";
 import Home from "./containers/Home";
 import Categories from "./containers/Categories";
 import Orders from "./containers/Orders";
 
 import NotFound from "./components/NotFound";
-
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -29,14 +30,14 @@ function App() {
 
   useEffect(() => {
     fetch("https://6b0f242e9c7de9cee4073b69.mockapi.io/products")
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load products");
         }
 
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         setProducts(data);
         setError("");
       })
@@ -58,7 +59,7 @@ function App() {
 
   return (
     <>
-      
+      <Navbar />
 
       {loading && <p>Loading products...</p>}
 
@@ -73,35 +74,25 @@ function App() {
           path="/"
           element={
             <Home
-                products={products}
-                addToCart={addToCart}
-              />
+              products={products}
+              addToCart={addToCart}
+            />
           }
         />
 
-        <Route
-          path="/about"
-          element={
-            <About />
-          }
-        />
+        <Route path="/about" element={<About />} />
 
         <Route
           path="/categories"
           element={
             <Categories
-                products={products}
-                addToCart={addToCart}
-              />
+              products={products}
+              addToCart={addToCart}
+            />
           }
         />
 
-        <Route
-          path="/orders"
-          element={
-            <Orders />
-          }
-        />
+        <Route path="/orders" element={<Orders />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -110,5 +101,3 @@ function App() {
 }
 
 export default App;
-
-

@@ -9,7 +9,9 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "noEmit": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "allowJs": true,
+    "checkJs": false
   },
-  "include": ["src"]
+  "include": ["src/**/*.js", "src/**/*.jsx"]
 }

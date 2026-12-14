@@ -1,4 +1,4 @@
-﻿function About() {
+﻿﻿function About() {
   return (
     <div className="about-page">
 
@@ -22,19 +22,19 @@
 
       <section className="about-features">
         <div>
-          <span>ðŸšš</span>
+          <span></span>
           <h3>Fast Delivery</h3>
           <p>We deliver your orders quickly and safely.</p>
         </div>
 
         <div>
-          <span>âœ“</span>
+          <span> </span>
           <h3>Quality Products</h3>
           <p>We provide reliable and high-quality products.</p>
         </div>
 
         <div>
-          <span>â™¡</span>
+          <span></span>
           <h3>Customer Support</h3>
           <p>We are always ready to help our customers.</p>
         </div>

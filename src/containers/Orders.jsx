@@ -88,7 +88,7 @@ function Orders() {
         <div className="bg-white p-8 rounded-xl shadow-md max-w-xl mx-auto">
 
           <h2 className="text-3xl font-bold text-green-600 mb-4">
-            Order Confirmed! ðŸŽ‰
+            Order Confirmed
           </h2>
 
           <p>Your order has been placed successfully.</p>

@@ -1,50 +1,121 @@
-import { useState, useEffect } from "react";
-import { PRODUCTS_API } from "./services/api";
-import toast, { Toaster } from "react-hot-toast";
-import ShoppingCart from "./containers/ShoppingCart";
+import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
-const App = () => {
-    const [products, setProducts] = useState([]);
-    const [cartItems, setCartItems] = useState([]);
-    const fetchData = async () => {
-        const response = await fetch(PRODUCTS_API);
-        const data = await response.json();
+import About from "./containers/About";
+import Home from "./containers/Home";
+import Categories from "./containers/Categories";
+import Orders from "./containers/Orders";
+
+import NotFound from "./components/NotFound";
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
+import useCart from "./hooks/useCart";
+
+import "./index.css";
+
+function App() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const { addItem, clearCart } = useCart();
+
+  useEffect(() => {
+    clearCart();
+  }, []);
+
+  useEffect(() => {
+    fetch("https://6b0f242e9c7de9cee4073b69.mockapi.io/products")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Failed to load products");
+        }
+
+        return response.json();
+      })
+      .then(data => {
         setProducts(data);
-    }
+        setError("");
+      })
+      .catch(() => {
+        setError("Could not load products. Please try again.");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
-    useEffect(() => { fetchData() }, []);
+  function addToCart(product) {
+    const item = "API:" + JSON.stringify(product);
 
-    const addToCart = (product) => {
-        const selectedItem = cartItems.find(item => item.id === product.id);
-        if (product.stock <= 0) {
-            toast(`This product is out of stock.`);
-            return;
-        }
-        else if (selectedItem && selectedItem.quantity >= selectedItem.stock) {
-            toast(`Only ${selectedItem.stock} items available in stock.`);
-            return;
-        }
-        setCartItems(prevItems => {
-            const existingItem = prevItems.find(item => item.id === product.id);
+    addItem(item);
 
-            if (existingItem)
-                return prevItems.map(item => item.id === product.id && existingItem.quantity < existingItem.stock ? { ...item, quantity: item.quantity + 1 } : item);
-            else if (product.stock > 0)
-                return [...prevItems, { ...product, quantity: 1 }];
-            else
-                return prevItems;
-        })
-    };
+    alert("Product added to cart!");
+  }
 
+  return (
+    <>
+      <Navbar />
 
-    return (
-        <>
-            <Toaster position="bottom-center" />
-            <h1 className="text-3xl font-bold text-center mt-10">
-            Welcome to TechNest
-        </h1>
-        </>
-    );
-};
+      {loading && <p>Loading products...</p>}
+
+      {error && <p>{error}</p>}
+
+      <Routes>
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Home
+                products={products}
+                addToCart={addToCart}
+              />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/about"
+          element={
+            <ProtectedRoute>
+              <About />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/categories"
+          element={
+            <ProtectedRoute>
+              <Categories
+                products={products}
+                addToCart={addToCart}
+              />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute>
+              <Orders />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
+  );
+}
 
 export default App;

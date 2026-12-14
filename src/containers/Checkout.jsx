@@ -20,7 +20,11 @@ const initialValues = {
 };
 
 const Checkout = (props) => {
-    const { formData, setFormData, handleFormChanges } = useForm(initialValues);
+    const { formData, setFormData, handleFormChanges } = useForm({
+        ...initialValues,
+        fullName: props.user.displayName || "",
+        email: props.user.email || ""
+    });
 
     const handleSelectAddress = (id) => {
         const selectedAddress = props.addresses.find(
@@ -71,7 +75,11 @@ const Checkout = (props) => {
 
         props.setCartItems([]);
         props.setDiscountRate(0);
-        setFormData(initialValues);
+        setFormData({
+            ...initialValues,
+            fullName: props.user.displayName || "",
+            email: props.user.email || ""
+        });
     };
 
     return (

@@ -1,77 +1,137 @@
+
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 
-const useCart = () => {
-    const [cartItems, setCartItems] = useState(() => {
-        try {
-            const savedCart = localStorage.getItem("cartItems");
+const emptyCart = {
+    items: [],
+    discountRate: 0
+};
 
-            return savedCart ? JSON.parse(savedCart) : [];
+const useCart = (userId = null, authLoading = false) => {
+    const [carts, setCarts] = useState(() => {
+        try {
+            const savedCarts = localStorage.getItem("carts");
+            return savedCarts ? JSON.parse(savedCarts) : {};
         } catch (error) {
-            console.error("Failed to load cart:", error);
-            return [];
+            console.error("Failed to load carts:", error);
+            return {};
         }
     });
 
-    const [discountRate, setDiscountRate] = useState(() => {
-        try {
-            const savedDiscount = localStorage.getItem("discountRate");
+    const userKey = userId ? `user:${userId}` : "guest";
+    const currentCart = carts[userKey] || emptyCart;
 
-            return savedDiscount ? JSON.parse(savedDiscount) : 0;
-        } catch (error) {
-            console.error("Failed to load discount:", error);
-            return 0;
-        }
-    });
-
+    const cartItems = currentCart.items;
+    const discountRate = currentCart.discountRate;
 
     useEffect(() => {
         try {
-            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+            localStorage.setItem("carts", JSON.stringify(carts));
         } catch (error) {
-            console.error("Failed to save cart:", error);
+            console.error("Failed to save carts:", error);
         }
-    }, [cartItems]);
-
+    }, [carts]);
 
     useEffect(() => {
-        try {
-            localStorage.setItem("discountRate", JSON.stringify(discountRate));
-        } catch (error) {
-            console.error("Failed to save discount:", error);
-        }
-    }, [discountRate]);
+        if (authLoading || !userId) return;
 
+        setCarts(previous => {
+            const guestCart = previous.guest;
+
+            if (!guestCart || guestCart.items.length === 0) {
+                return previous;
+            }
+
+            const accountCart = previous[userKey] || emptyCart;
+            let mergedItems = [...accountCart.items];
+
+            guestCart.items.forEach(product => {
+                const existingItem = mergedItems.find(item => item.id === product.id);
+
+                if (existingItem) {
+                    mergedItems = mergedItems.map(item =>
+                        item.id === product.id
+                            ? {
+                                ...item,
+                                quantity: Math.min(item.quantity + product.quantity, product.stock)
+                            }
+                            : item
+                    );
+                } else {
+                    mergedItems.push({
+                        ...product,
+                        quantity: Math.min(product.quantity, product.stock)
+                    });
+                }
+            });
+
+            return {
+                ...previous,
+                [userKey]: {
+                    items: mergedItems,
+                    discountRate: Math.max(accountCart.discountRate, guestCart.discountRate)
+                },
+                guest: emptyCart
+            };
+        });
+    }, [userId, userKey, authLoading]);
+
+    const setCartItems = (value) => {
+        setCarts(previous => {
+            const cart = previous[userKey] || emptyCart;
+
+            return {
+                ...previous,
+                [userKey]: {
+                    ...cart,
+                    items: typeof value === "function" ? value(cart.items) : value
+                }
+            };
+        });
+    };
+
+    const setDiscountRate = (value) => {
+        setCarts(previous => {
+            const cart = previous[userKey] || emptyCart;
+
+            return {
+                ...previous,
+                [userKey]: {
+                    ...cart,
+                    discountRate: typeof value === "function" ? value(cart.discountRate) : value
+                }
+            };
+        });
+    };
 
     const addToCart = (product) => {
-        const selectedItem = cartItems.find(
-            item => item.id === product.id
-        );
+        const selectedItem = cartItems.find(item => item.id === product.id);
 
         if (product.stock <= 0) {
             toast("This product is out of stock.");
             return;
-        } else if (selectedItem && selectedItem.quantity >= selectedItem.stock) {
-            toast(`Only ${selectedItem.stock} items available in stock.`);
+        }
+
+        if (selectedItem && selectedItem.quantity >= product.stock) {
+            toast(`Only ${product.stock} items available in stock.`);
             return;
         }
 
-        setCartItems(prevItems => {
-            const existingItem = prevItems.find(
-                item => item.id === product.id
-            );
+        setCartItems(previousItems => {
+            const existingItem = previousItems.find(item => item.id === product.id);
 
             if (existingItem) {
-                return prevItems.map(item =>
-                    item.id === product.id && existingItem.quantity < existingItem.stock
-                        ? { ...item, quantity: item.quantity + 1 }
+                return previousItems.map(item =>
+                    item.id === product.id
+                        ? {
+                            ...item,
+                            quantity: Math.min(item.quantity + 1, product.stock)
+                        }
                         : item
                 );
-            } else if (product.stock > 0) {
-                return [...prevItems, { ...product, quantity: 1 }];
-            } else {
-                return prevItems;
             }
+
+            return [...previousItems, { ...product, quantity: 1 }];
         });
 
         toast.success(`${product.name} added to your bag!`);

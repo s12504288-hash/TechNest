@@ -36,6 +36,7 @@ const CartItem = (props) => {
 
                 <div className="inline-flex self-start lg:self-center items-center bg-white rounded-lg border border-gray-300">
                     <button
+                        type="button"
                         className="size-8 text-xs lg:text-lg text-gray-700 rounded cursor-pointer hover:bg-gray-200 transition-colors"
                         onClick={() => onDecreaseQuantity(id)}
                         aria-label="Decrease quantity"> - </button>
@@ -43,6 +44,7 @@ const CartItem = (props) => {
                     <span className="py-1 px-3 text-xs lg:text-lg">{quantity}</span>
 
                     <button
+                        type="button"
                         className="size-8 text-xs lg:text-lg text-gray-700 rounded cursor-pointer hover:bg-gray-200 transition-colors"
                         onClick={() => onIncreaseQuantity(id)}
                         aria-label="Increase quantity"> + </button>
@@ -50,6 +52,7 @@ const CartItem = (props) => {
             </div>
 
             <button
+                type="button"
                 className="self-start lg:self-center text-gray-500 hover:text-red-600 cursor-pointer transition-colors p-2"
                 onClick={() => onDeleteItem(id)}
                 aria-label={`Remove ${name}`}>

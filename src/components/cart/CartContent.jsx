@@ -68,8 +68,7 @@ const CartContent = (props) => {
                         quantity={item.quantity}
                         onIncreaseQuantity={increaseQuantity}
                         onDecreaseQuantity={decreaseQuantity}
-                        onDeleteItem={deleteItem}
-                    />
+                        onDeleteItem={deleteItem}/>
                 ))}
 
                 <div className="flex gap-3 items-stretch">
@@ -79,18 +78,18 @@ const CartContent = (props) => {
                         placeholder="Promo Code. Try NEST10"
                         className="p-1 lg:p-3 flex-[2] min-w-0 md:flex-[4] lg:flex-[5] text-xs lg:text-lg border border-gray-300 rounded-md px-4 focus:outline-none focus:ring-2 focus:ring-black"
                         value={promoCode}
-                        onChange={e => setPromoCode(e.target.value)}
-                    />
+                        onChange={e => setPromoCode(e.target.value)}/>
 
                     <button
+                        type="button"
                         className="flex-[1] py-1 lg:py-4 bg-black text-white px-2 lg:px-4 text-xs lg:text-lg rounded shadow-md cursor-pointer hover:bg-gray-800"
-                        onClick={applyCode}
-                    >
+                        onClick={applyCode}>
                         Apply Code
                     </button>
                 </div>
 
                 <button
+                    type="button"
                     onClick={() => navigate("/all-products")}
                     className="bg-black text-white py-2 lg:py-4 px-2 lg:px-4 text-xs lg:text-lg mt-7 rounded shadow-md cursor-pointer hover:bg-gray-800">
                     Continue Shopping

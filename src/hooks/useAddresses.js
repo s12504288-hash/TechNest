@@ -1,24 +1,42 @@
 import { useState, useEffect } from "react";
 
-const useAddresses = () => {
-    const [addresses, setAddresses] = useState(() => {
+const useAddresses = (userId = null) => {
+    const [allAddresses, setAllAddresses] = useState(() => {
         try {
-            const savedAddresses = localStorage.getItem("addresses");
-
-            return savedAddresses ? JSON.parse(savedAddresses) : [];
+            const savedAddresses = localStorage.getItem("allAddresses");
+            return savedAddresses ? JSON.parse(savedAddresses) : {};
         } catch (error) {
             console.error("Failed to load addresses:", error);
-            return [];
+            return {};
         }
     });
 
+    const userKey = `user:${userId}`;
+
+    const addresses = userId ? allAddresses[userKey] || [] : [];
+
     useEffect(() => {
         try {
-            localStorage.setItem("addresses", JSON.stringify(addresses));
+            localStorage.setItem("allAddresses", JSON.stringify(allAddresses));
         } catch (error) {
             console.error("Failed to save addresses:", error);
         }
-    }, [addresses]);
+    }, [allAddresses]);
+
+    const setAddresses = (value) => {
+        if (!userId) return;
+
+        setAllAddresses(previous => {
+            const userAddresses = previous[userKey] || [];
+
+            return {
+                ...previous,
+                [userKey]: typeof value === "function"
+                    ? value(userAddresses)
+                    : value
+            };
+        });
+    };
 
     const addAddress = (address) => {
         setAddresses(prevAddresses => [...prevAddresses, address]);

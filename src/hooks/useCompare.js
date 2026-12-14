@@ -1,13 +1,44 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 
-const useCompare = () => {
-    const [compareItems, setCompareItems] = useState([]);
+const useCompare = (userId = null) => {
+    const [comparisons, setComparisons] = useState(() => {
+        try {
+            const savedComparisons = localStorage.getItem("comparisons");
+            return savedComparisons ? JSON.parse(savedComparisons) : {};
+        } catch (error) {
+            console.error("Failed to load comparisons:", error);
+            return {};
+        }
+    });
+
+    const userKey = userId ? `user:${userId}` : "guest";
+
+    const compareItems = comparisons[userKey] || [];
+
+    useEffect(() => {
+        try {
+            localStorage.setItem("comparisons", JSON.stringify(comparisons));
+        } catch (error) {
+            console.error("Failed to save comparisons:", error);
+        }
+    }, [comparisons]);
+
+    const setCompareItems = (value) => {
+        setComparisons(previous => {
+            const items = previous[userKey] || [];
+
+            return {
+                ...previous,
+                [userKey]: typeof value === "function"
+                    ? value(items)
+                    : value
+            };
+        });
+    };
 
     const addToCompare = (product) => {
-        const selectedItem = compareItems.find(
-            item => item.id === product.id
-        );
+       const selectedItem = compareItems.find(item => item.id === product.id);
 
         if (selectedItem) {
             return toast("This product is already in your comparison list.");

@@ -1,6 +1,7 @@
 import { Toaster } from "react-hot-toast";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
+import Auth from "./containers/Auth";
 import ShoppingCart from "./containers/ShoppingCart";
 import MyAccount from "./containers/MyAccount";
 import Checkout from "./containers/Checkout";
@@ -13,32 +14,43 @@ import useCart from "./hooks/useCart";
 import useCompare from "./hooks/useCompare";
 import useOrders from "./hooks/useOrders";
 import useAddresses from "./hooks/useAddresses";
+import useAuth from "./hooks/useAuth";
 
 const App = () => {
 
+    const {
+        user,
+        authLoading,
+        login,
+        signUp,
+        logout,
+        updateName
+    } = useAuth();
+
     const products = useProducts();
+
     const {
         cartItems,
         setCartItems,
         discountRate,
         setDiscountRate,
         addToCart
-    } = useCart();
+    } = useCart(user?.uid ?? null, authLoading);
 
     const {
         compareItems,
         addToCompare,
         removeFromCompare
-    } = useCompare();
-
-    const { orders, addOrder } = useOrders();
+    } = useCompare(user?.uid ?? null);
+    
+    const { orders, addOrder } = useOrders(user?.uid ?? null);
 
     const {
         addresses,
         addAddress,
         deleteAddress,
         modifyAddress
-    } = useAddresses();
+    } = useAddresses(user?.uid ?? null);
 
     return (
         <div className="flex flex-col min-h-screen">
@@ -48,6 +60,16 @@ const App = () => {
 
             <div className="flex-1">
                 <Routes>
+                    <Route path="/auth" element={
+                        authLoading ? (
+                            <p className="text-center py-16">Loading...</p>
+                        ) : (
+                            <Auth
+                                onLogin={login}
+                                onSignUp={signUp}
+                                isAuthenticated={Boolean(user)} />
+                        )} />
+
                     <Route path="/shopping-cart" element={
                         <ShoppingCart
                             cartItems={cartItems}
@@ -56,13 +78,24 @@ const App = () => {
                             setDiscountRate={setDiscountRate} />} />
 
                     <Route path="/checkout" element={
-                        <Checkout
-                            cartItems={cartItems}
-                            discountRate={discountRate}
-                            setCartItems={setCartItems}
-                            setDiscountRate={setDiscountRate}
-                            addOrder={addOrder}
-                            addresses={addresses} />} />
+                        authLoading ? (
+                            <p className="text-center py-16">Loading...</p>
+                        ) : user ? (
+                            <Checkout
+                                key={user.uid}
+                                user={user}
+                                cartItems={cartItems}
+                                discountRate={discountRate}
+                                setCartItems={setCartItems}
+                                setDiscountRate={setDiscountRate}
+                                addOrder={addOrder}
+                                addresses={addresses} />
+                        ) : (
+                            <Navigate
+                                to="/auth"
+                                state={{ from: "/checkout" }}
+                                replace />
+                        )} />
 
                     <Route path="/compare-products" element={
                         <CompareProducts
@@ -73,12 +106,25 @@ const App = () => {
                             addToCart={addToCart} />} />
 
                     <Route path="/my-account" element={
-                        <MyAccount
-                            orders={orders}
-                            addresses={addresses}
-                            addAddress={addAddress}
-                            deleteAddress={deleteAddress}
-                            modifyAddress={modifyAddress} />} />
+                        authLoading ? (
+                            <p className="text-center py-16">Loading account...</p>
+                        ) : user ? (
+                            <MyAccount
+                                key={user.uid}
+                                user={user}
+                                onUpdateName={updateName}
+                                onLogout={logout}
+                                orders={orders}
+                                addresses={addresses}
+                                addAddress={addAddress}
+                                deleteAddress={deleteAddress}
+                                modifyAddress={modifyAddress} />
+                        ) : (
+                            <Navigate
+                                to="/auth"
+                                state={{ from: "/my-account" }}
+                                replace />
+                        )} />
                 </Routes>
             </div>
 

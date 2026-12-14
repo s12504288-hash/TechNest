@@ -71,6 +71,7 @@ const AddressForm = (props) => {
                     placeholder="e.g. Home, Work"
                     value={formData.label}
                     onChange={handleFormChanges}
+                    required
                     className="text-sm p-3 border focus:outline-none focus:ring-2 focus:ring-black border-gray-200 rounded-lg" />
             </div>
 
@@ -83,6 +84,7 @@ const AddressForm = (props) => {
                     placeholder="Enter your full name"
                     value={formData.fullName}
                     onChange={handleFormChanges}
+                    required
                     className="text-sm p-3 border focus:outline-none focus:ring-2 focus:ring-black border-gray-200 rounded-lg" />
             </div>
 
@@ -95,6 +97,7 @@ const AddressForm = (props) => {
                     placeholder="Enter your phone number"
                     value={formData.phone}
                     onChange={handleFormChanges}
+                    required
                     className="text-sm p-3 border focus:outline-none focus:ring-2 focus:ring-black border-gray-200 rounded-lg" />
             </div>
 
@@ -107,6 +110,7 @@ const AddressForm = (props) => {
                     placeholder="Enter your street address"
                     value={formData.streetAddress}
                     onChange={handleFormChanges}
+                    required
                     className="text-sm p-3 border focus:outline-none focus:ring-2 focus:ring-black border-gray-200 rounded-lg" />
             </div>
 
@@ -119,6 +123,7 @@ const AddressForm = (props) => {
                     placeholder="Enter your city"
                     value={formData.city}
                     onChange={handleFormChanges}
+                    required
                     className="text-sm p-3 border focus:outline-none focus:ring-2 focus:ring-black border-gray-200 rounded-lg" />
             </div>
 
@@ -131,6 +136,7 @@ const AddressForm = (props) => {
                     placeholder="Enter your country"
                     value={formData.country}
                     onChange={handleFormChanges}
+                    required
                     className="text-sm p-3 border focus:outline-none focus:ring-2 focus:ring-black border-gray-200 rounded-lg" />
             </div>
 

@@ -39,7 +39,7 @@ const OrderSummary = (props) => {
                 {props.cartItems.map(item => (
                     <div key={item.id} className="flex items-center gap-4">
                         <div className="w-13 h-13 lg:w-15 lg:h-15 shrink-0 bg-white rounded-lg flex items-center justify-center mt-2">
-                            <img src={item.image} alt={item.name} className="w-10 h-10 lg:w-13 lg:h-13 object-contain"/>
+                            <img src={item.image} alt={item.name} className="w-10 h-10 lg:w-13 lg:h-13 object-contain" />
                         </div>
 
                         <div className="flex flex-col gap-2">
@@ -82,6 +82,7 @@ const OrderSummary = (props) => {
 
             {props.showButton && (
                 <button
+                    type="button"
                     onClick={() => navigate("/checkout")}
                     className="w-full bg-black text-white py-3 px-4 text-sm lg:text-lg rounded shadow-sm cursor-pointer hover:bg-gray-700 transition-colors flex items-center justify-center gap-2"
                 >

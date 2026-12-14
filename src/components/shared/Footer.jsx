@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-
 const Footer = () => {
     return (
         <footer className="bg-[#F5F5F7] border-t border-gray-200 px-4 md:px-6 lg:px-10 py-10">
@@ -15,7 +14,7 @@ const Footer = () => {
                     <Link to="/" className="text-sm text-gray-500 hover:text-black transition-colors">Home</Link>
                     <Link to="/all-products" className="text-sm text-gray-500 hover:text-black transition-colors">All Products</Link>
                     <Link to="/compare-products" className="text-sm text-gray-500 hover:text-black transition-colors">Compare Products</Link>
-                    <Link to="/about-contact" className="text-sm text-gray-500 hover:text-black transition-colors">About & Contact</Link>
+                    <Link to="/about-contact" className="text-sm text-gray-500 hover:text-black transition-colors">About us & Contact</Link>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -34,9 +33,8 @@ const Footer = () => {
                 </div>
             </div>
 
-            <hr className="border-t border-gray-200 mt-6 pt-6"/>
-                <p className="text-sm text-gray-500"> © 2026 TechNest. All rights reserved.</p>
-            
+            <hr className="border-t border-gray-200 mt-6 pt-6" />
+            <p className="text-sm text-gray-500"> © 2026 TechNest. All rights reserved.</p>
         </footer>
     );
 }

@@ -1,5 +1,5 @@
 import { Toaster } from "react-hot-toast";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 
 import ShoppingCart from "./containers/ShoppingCart";
 import MyAccount from "./containers/MyAccount";
@@ -9,6 +9,7 @@ import AllProducts from "./containers/AllProducts";
 import Smartphones from "./containers/Smartphones";
 import Wishlist from "./containers/Wishlist";
 import ProductDetails from "./containers/ProductDetails";
+import Auth from "./containers/Auth";
 
 import Header from "./components/shared/Header";
 import Footer from "./components/shared/Footer";
@@ -19,10 +20,15 @@ import useCompare from "./hooks/useCompare";
 import useOrders from "./hooks/useOrders";
 import useAddresses from "./hooks/useAddresses";
 import useWishlist from "./hooks/useWishlist";
+import useAuth from "./hooks/useAuth";
 
 const App = () => {
 
-    const products = useProducts();
+
+
+    const navigate = useNavigate();
+
+    const { login, signUp } = useAuth();const products = useProducts();
 
     const {
         cartItems,
@@ -66,6 +72,19 @@ const App = () => {
             <div className="flex-1">
 
                 <Routes>
+
+                    <Route path="/auth" element={
+                        <Auth
+                           onLogin={async (email, password, rememberMe) => {
+                               await login(email, password, rememberMe);
+                               navigate("/all-products", { replace: true });
+                        }}
+                           onSignUp={async (name, email, password) => {
+                               await signUp(name, email, password);
+                               navigate("/all-products", { replace: true });
+                            }}
+                        />
+                    } />
 
                     <Route path="/all-products" element={
                         <AllProducts

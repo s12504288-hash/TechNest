@@ -3,15 +3,12 @@ import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 
-import About from "./containers/About";
 import Home from "./containers/Home";
 import Categories from "./containers/Categories";
-import Orders from "./containers/Orders";
+import AboutContact from "./containers/AboutContact";
+import OrderConfirmation from "./containers/OrdersConfirmation";
 
 import NotFound from "./components/NotFound";
-
-import Login from "./pages/Login";
-import Register from "./pages/Register";
 
 import useCart from "./hooks/useCart";
 
@@ -22,11 +19,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const { addItem, clearCart } = useCart();
-
-  useEffect(() => {
-    clearCart();
-  }, []);
+  const { addItem } = useCart();
 
   useEffect(() => {
     fetch("https://6b0f242e9c7de9cee4073b69.mockapi.io/products")
@@ -66,10 +59,6 @@ function App() {
       {error && <p>{error}</p>}
 
       <Routes>
-        <Route path="/login" element={<Login />} />
-
-        <Route path="/register" element={<Register />} />
-
         <Route
           path="/"
           element={
@@ -79,8 +68,6 @@ function App() {
             />
           }
         />
-
-        <Route path="/about" element={<About />} />
 
         <Route
           path="/categories"
@@ -92,7 +79,15 @@ function App() {
           }
         />
 
-        <Route path="/orders" element={<Orders />} />
+        <Route
+          path="/about-contact"
+          element={<AboutContact />}
+        />
+
+        <Route
+          path="/order-confirmation/:orderId"
+          element={<OrderConfirmation orders={[]} />}
+        />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

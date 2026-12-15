@@ -4,6 +4,7 @@ import AccountOverview from "../components/account/AccountOverview";
 import PersonalDetails from "../components/account/PersonalDetails";
 import MyOrders from "../components/account/MyOrders";
 import SavedAddresses from "../components/account/SavedAddresses";
+import { useLocation } from "react-router-dom";
 
 const MyAccount = (props) => {
 
@@ -12,7 +13,13 @@ const MyAccount = (props) => {
         email: props.user.email || ""
     };
 
-    const [activeSection, setActiveSection] = useState("Overview");
+    const location = useLocation();
+
+const [activeSection, setActiveSection] = useState(
+    location.state?.section === "My Orders"
+        ? "My Orders"
+        : "Overview"
+);
 
     return (
         <main className="bg-white p-4 md:p-6 lg:p-10">

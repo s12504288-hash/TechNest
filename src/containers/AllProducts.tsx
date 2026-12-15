@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import ProductGrid from "../components/shared/ProductGrid";
 import ProductFilters from "../components/shared/ProductFilters";
 import useProductFilters from "../hooks/useProductFilters";
@@ -20,6 +22,16 @@ const AllProducts = ({
 }: AllProductsProps) => {
 
     const filters = useProductFilters(products);
+
+    const [searchParams] = useSearchParams();
+
+    const requestedCategory = searchParams.get("category") || "All";
+
+    const { setCategory } = filters;
+
+    useEffect(() => {
+        setCategory(requestedCategory);
+    }, [requestedCategory, setCategory]);
 
     return (
         <main className="min-h-screen bg-gray-50 px-4 py-8 md:px-8 lg:px-12">

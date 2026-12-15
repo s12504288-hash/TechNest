@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-const subTotal = (cartItems) => {
+export const subTotal = (cartItems) => {
     return cartItems.reduce((total, item) => total + item.quantity * item.price, 0);
 };
 
-const shipping = (cartItems, deliveryMethod) => {
+export const shipping = (cartItems, deliveryMethod) => {
     if (cartItems.length === 0) {
         return 0;
     } else if (deliveryMethod === "express") {

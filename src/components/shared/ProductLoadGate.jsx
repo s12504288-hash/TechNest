@@ -5,11 +5,14 @@ const ProductLoadGate = ({ loading, error, retry, children }) => {
 
     const { pathname } = useLocation();
 
-    const productPages = [
-        "/all-products",
-        "/smartphones",
-        "/product/:id"
-    ];
+const productPages = [
+    "/",
+    "/all-products",
+    "/smartphones",
+    "/categories",
+    "/iPad-accessories",
+    "/product/:id"
+];
 
     const isProductPage = productPages.some(path =>
         matchPath(path, pathname)

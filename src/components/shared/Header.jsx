@@ -10,7 +10,7 @@ const navLinks = [
     { name: "Home", path: "/" },
     { name: "Products", path: "/all-products" },
     { name: "iPhone", path: "/smartphones" },
-    { name: "iPad & Accessories", path: "/iPad-accessories" },
+    { name: "iPad & Accessories", path: "/categories" },
     { name: "About us & Contact", path: "/about-contact" }
 ];
 
@@ -51,7 +51,7 @@ const Header = (props) => {
             </button>
 
             <Link to="/" className="text-xl lg:text-2xl font-bold">
-                TechNest
+                Tech<span className="text-gray-500">Nest</span>
             </Link>
 
             <nav className="hidden lg:flex items-center gap-6 ml-10 text-sm font-medium text-gray-600">

@@ -2,32 +2,25 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 
+const sections = [
+    "Overview",
+    "Personal Details",
+    "My Orders",
+    "Saved Addresses"
+];
+
 const AccountSidebar = (props) => {
-
-    const sections = [
-        "Overview",
-        "Personal Details",
-        "My Orders",
-        "Saved Addresses"
-    ];
-
     const [loggingOut, setLoggingOut] = useState(false);
 
     const handleLogout = async () => {
-
         setLoggingOut(true);
 
         try {
-
             await props.onLogout();
-
             toast.success("Logged out successfully");
-
         } catch {
-
             toast.error("Unable to log out. Please try again.");
             setLoggingOut(false);
-
         }
     };
 
@@ -39,11 +32,10 @@ const AccountSidebar = (props) => {
                     key={section}
                     type="button"
                     onClick={() => props.setActiveSection(section)}
-                    className={`py-2 md:py-3 px-4 md:px-8 text-sm md:text-base rounded-lg cursor-pointer transition-colors ${
-                        props.activeSection === section
-                            ? "bg-black text-white"
-                            : "bg-white text-gray-900 border border-gray-200 hover:bg-gray-100"
-                    }`}
+                    className={`py-2 md:py-3 px-4 md:px-8 text-sm md:text-base rounded-lg cursor-pointer transition-colors ${props.activeSection === section
+                        ? "bg-black text-white"
+                        : "bg-white text-gray-900 border border-gray-200 hover:bg-gray-100"
+                        }`}
                 >
                     {section}
                 </button>
@@ -51,8 +43,7 @@ const AccountSidebar = (props) => {
 
             <Link
                 to="/wishlist"
-                className="py-2 md:py-3 px-4 md:px-8 text-sm md:text-base text-center rounded-lg bg-white text-gray-900 border border-gray-200 hover:bg-gray-100 transition-colors"
-            >
+                className="py-2 md:py-3 px-4 md:px-8 text-sm md:text-base text-center rounded-lg bg-white text-gray-900 border border-gray-200 hover:bg-gray-100 transition-colors">
                 My Wishlist
             </Link>
 
@@ -60,8 +51,7 @@ const AccountSidebar = (props) => {
                 type="button"
                 disabled={loggingOut}
                 onClick={handleLogout}
-                className="py-2 md:py-3 px-4 md:px-8 text-sm md:text-base rounded-lg bg-white text-gray-900 border border-gray-200 hover:bg-gray-100 transition-colors cursor-pointer disabled:opacity-50"
-            >
+                className="py-2 md:py-3 px-4 md:px-8 text-sm md:text-base rounded-lg bg-white text-gray-900 border border-gray-200 hover:bg-gray-100 transition-colors cursor-pointer disabled:opacity-50">
                 {loggingOut ? "Logging out..." : "Logout"}
             </button>
 

@@ -1,20 +1,14 @@
+import { useState } from "react";
+
 import EmptyCompare from "../components/compare/EmptyCompare";
 import CompareTable from "../components/compare/CompareTable";
-import { useState } from "react";
 import ProductSelector from "../components/compare/ProductSelector";
 
 const CompareProducts = (props) => {
     const [showSelector, setShowSelector] = useState(false);
 
-    const AddButton = () => {
-        if (props.compareItems.length >= 3 || props.compareItems.length === 0)
-            return null;
-        else {
-            return (
-                <button onClick={() => setShowSelector(true)} className="bg-[#1D1D1F] text-white text-sm font-medium py-3 px-5 rounded-xl flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-700 transition-colors">Add Product +</button>);
-        }
+    const compareCount = props.compareItems.length;
 
-    }
     return (
         <main className="p-4 md:p-6 lg:p-10">
             <header>
@@ -25,21 +19,37 @@ const CompareProducts = (props) => {
 
             <div className="flex justify-between items-center gap-2 mb-4">
                 <div className="flex flex-col gap-1">
-                <h2 className="text-gray-900 text-xl font-bold">Compare products</h2>
-                <p className="text-gray-500 text-sm">{props.compareItems.length} of 3 products selected</p>
+                    <h2 className="text-gray-900 text-xl font-bold">Compare products</h2>
+                    <p className="text-gray-500 text-sm">{compareCount} of 3 products selected</p>
                 </div>
-                <AddButton/>
+
+                {compareCount > 0 && compareCount < 3 && (
+                    <button
+                        onClick={() => setShowSelector(true)}
+                        className="bg-[#1D1D1F] text-white text-sm font-medium py-3 px-5 rounded-xl flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-700 transition-colors">
+                        Add Product +
+                    </button>
+                )}
             </div>
+
             <hr className="border-gray-300 mb-6" />
-            {props.compareItems.length > 0 ? (
-                <CompareTable compareItems={props.compareItems} removeFromCompare={props.removeFromCompare} addToCart={props.addToCart} />
+
+            {compareCount > 0 ? (
+                <CompareTable
+                    compareItems={props.compareItems}
+                    removeFromCompare={props.removeFromCompare}
+                    addToCart={props.addToCart}/>
             ) : (
                 <EmptyCompare onAdd={() => setShowSelector(true)} />
             )}
 
-            {showSelector && (<ProductSelector products={props.products} compareItems={props.compareItems} addToCompare={props.addToCompare} onClose={() => setShowSelector(false)}/>
-)}
-
+            {showSelector && (
+                <ProductSelector
+                    products={props.products}
+                    compareItems={props.compareItems}
+                    addToCompare={props.addToCompare}
+                    onClose={() => setShowSelector(false)}/>
+            )}
         </main>
     );
 };

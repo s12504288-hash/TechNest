@@ -58,14 +58,14 @@ const App = () => {
     const {
         orders,
         addOrder
-    } = useOrders();
+    } = useOrders(user?.uid ?? null);
 
     const {
         addresses,
         addAddress,
         deleteAddress,
         modifyAddress
-    } = useAddresses();
+    } = useAddresses(user?.uid ?? null);
 
     const {
         wishlistItems,
@@ -183,6 +183,8 @@ const App = () => {
                                     </p>
                                 ) : user ? (
                                     <Checkout
+                                        key={user.uid}
+                                        user={user}
                                         cartItems={cartItems}
                                         discountRate={discountRate}
                                         setCartItems={setCartItems}

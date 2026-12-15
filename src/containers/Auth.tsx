@@ -51,6 +51,11 @@ const Auth = ({
         event.preventDefault();
         setError("");
 
+        if (!isLogin && name.trim() === "") {
+            setError("Please enter your full name.");
+            return;
+        }
+
         if (!isLogin && password.length < 6) {
             setError("Password must be at least 6 characters.");
             return;
